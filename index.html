@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шибениця</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game">
+        <h1>Гра «Шибениця»</h1>
+        <p>Вгадайте слово. Вводьте по одній українській літері.</p>
+        <p>Можна зробити 6 помилок.</p>
+
+        <canvas id="picture" width="220" height="230"></canvas>
+        <p id="word"></p>
+
+        <form id="form">
+            <label for="letter">Літера:</label>
+            <input id="letter" type="text" maxlength="1" autocomplete="off">
+            <button id="check" type="submit">Перевірити</button>
+        </form>
+
+        <p>Помилки: <span id="errors">0</span> / 6</p>
+        <div>
+            <p>Якщо знаєте слово.</p>
+            <input id = "answer" type = "text">
+            <button id = "answerbutton" type = "button">Відповідь</button>
+        </div>
+        <p id="message"></p>
+        <button id="new" type="button">Нова гра</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
