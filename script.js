@@ -17,13 +17,14 @@ let message = document.getElementById("message");
 let checkButton = document.getElementById("check");
 let form = document.getElementById("form");
 let newButton = document.getElementById("new");
-let canvas = document.getElementById("picture");
-let ctx = canvas.getContext("2d");
 
 let answerInput = document.getElementById("answer");
 let answerButton = document.getElementById("answerButton");
 
-// Починаємо нову гру.
+let canvas = document.getElementById("picture");
+let ctx = canvas.getContext("2d");
+
+// Початок нової гри.
 function startGame() {
     let number = Math.floor(Math.random() * words.length);
     word = words[number];
@@ -33,6 +34,7 @@ function startGame() {
     finished = false;
 
     wordText.textContent = "";
+
     for (let i = 0; i < word.length; i++) {
         wordText.textContent += "_ ";
     }
@@ -51,7 +53,7 @@ function startGame() {
     draw();
 }
 
-// Перевіряємо введену літеру.
+// Перевірка однієї літери.
 function checkLetter() {
     if (finished) {
         return;
@@ -64,7 +66,6 @@ function checkLetter() {
         return;
     }
 
-    // Повторно введену літеру пропускаємо.
     if (letters.indexOf(letter) != -1) {
         return;
     }
@@ -109,14 +110,13 @@ function checkLetter() {
     draw();
 }
 
-// Перевіряємо повне слово.
+// Дострокова відповідь повним словом.
 function checkWord() {
     if (finished) {
         return;
     }
 
     let answer = answerInput.value.trim().toUpperCase();
-    answerInput.value = "";
 
     if (answer == "") {
         return;
@@ -132,16 +132,17 @@ function checkWord() {
         answerInput.disabled = true;
         answerButton.disabled = true;
     } else {
-        message.textContent = "Неправильне слово.";
+        message.textContent = "Неправильне слово. Спробуйте ще.";
     }
 }
 
+// Малювання шибениці.
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.lineWidth = 3;
     ctx.strokeStyle = "black";
 
-    // Основа шибениці.
+    // Опора, стовп, перекладина та мотузка.
     ctx.beginPath();
     ctx.moveTo(20, 215);
     ctx.lineTo(160, 215);
@@ -151,35 +152,40 @@ function draw() {
     ctx.lineTo(140, 45);
     ctx.stroke();
 
+    // Голова.
     if (errors >= 1) {
         ctx.beginPath();
         ctx.arc(140, 65, 20, 0, Math.PI * 2);
         ctx.stroke();
     }
 
-    // Частини фігурки.
     ctx.beginPath();
 
+    // Тулуб.
     if (errors >= 2) {
         ctx.moveTo(140, 85);
         ctx.lineTo(140, 145);
     }
 
+    // Перша рука.
     if (errors >= 3) {
         ctx.moveTo(140, 100);
         ctx.lineTo(110, 125);
     }
 
+    // Друга рука.
     if (errors >= 4) {
         ctx.moveTo(140, 100);
         ctx.lineTo(170, 125);
     }
 
+    // Перша нога.
     if (errors >= 5) {
         ctx.moveTo(140, 145);
         ctx.lineTo(115, 185);
     }
 
+    // Друга нога.
     if (errors >= 6) {
         ctx.moveTo(140, 145);
         ctx.lineTo(165, 185);
@@ -188,13 +194,16 @@ function draw() {
     ctx.stroke();
 }
 
-// Перевірка літери без перезавантаження сторінки.
+// Перевірка літери через форму.
 form.onsubmit = function (event) {
     event.preventDefault();
     checkLetter();
 };
 
+// Перевірка повного слова кнопкою.
 answerButton.onclick = checkWord;
+
+// Нова гра.
 newButton.onclick = startGame;
 
 startGame();
